@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  sensor:
+    build: ./sensor
+    ports:
+      - "8000:8000"
+    mem_limit: 100m
+    cpus: 0.5
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics
+    command:
+      - '--scrapeInterval=30s'
+      - '--memory.allowedPercent=40'
+    ports:
+      - "8428:8428"
+    mem_limit: 120m

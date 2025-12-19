@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  sensor:
+    build: ./sensor
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics
+    ports:
+      - "8428:8428"
+    restart: unless-stopped
